@@ -1,5 +1,4 @@
 # composition-scribble
-https://composition-scribble.rong-io.workers.dev
 
 ## Features
 
