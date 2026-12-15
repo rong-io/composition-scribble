@@ -27,6 +27,6 @@ Open `index.html` in a browser, or host the folder on any static server.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-CJK font: [jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font) by justfont, SIL OFL 1.1. See [fonts/OFL.txt](fonts/OFL.txt).
-中日文字型：justfont [jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font)，SIL OFL 1.1。見 [fonts/OFL.txt](fonts/OFL.txt)。
+- MIT. See [LICENSE](LICENSE).
+- CJK font: [jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font) by justfont, SIL OFL 1.1. See [fonts/OFL.txt](fonts/OFL.txt).
+- 中日文字型：justfont [jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font)，SIL OFL 1.1。見 [fonts/OFL.txt](fonts/OFL.txt)。
