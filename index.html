@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,9 +7,24 @@
       name="description"
       content="Randomly generate composition lines for sketch drafts. Pure algorithm, no AI."
     />
-    <meta name="theme-color" content="#efe7d8" />
+    <meta name="theme-color" content="#faf9f5" />
     <title>composition-scribble</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23efe7d8' width='64' height='64'/%3E%3Cpath fill='none' stroke='%239c3b24' stroke-width='3' stroke-linecap='round' d='M10 42 C18 12 30 52 40 22 S56 18 54 40'/%3E%3C/svg%3E" />
+    <script>
+      (function () {
+        var theme = localStorage.getItem("composition-scribble-theme");
+        document.documentElement.setAttribute(
+          "data-theme",
+          theme === "dark" ? "dark" : "light"
+        );
+      })();
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23faf9f5' width='64' height='64'/%3E%3Cpath fill='none' stroke='%232d5a8a' stroke-width='3' stroke-linecap='round' d='M10 42 C18 12 30 52 40 22 S56 18 54 40'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/app.css" />
   </head>
   <body>
@@ -19,11 +34,17 @@
           <h1 data-i18n="title">composition-scribble</h1>
           <p data-i18n="subtitle">Pure algorithm, no AI</p>
         </div>
-        <div class="langs" role="group" aria-label="Language">
-          <button type="button" data-lang="zh-Hant">繁中</button>
-          <button type="button" data-lang="zh-Hans">简中</button>
-          <button type="button" data-lang="ja">日本語</button>
-          <button type="button" data-lang="en">EN</button>
+        <div class="chrome">
+          <div class="chip-group themes" role="group" aria-label="Theme">
+            <button type="button" data-theme="light" data-i18n="themeLight" aria-pressed="true">Light</button>
+            <button type="button" data-theme="dark" data-i18n="themeDark" aria-pressed="false">Dark</button>
+          </div>
+          <div class="chip-group langs" role="group" aria-label="Language">
+            <button type="button" data-lang="zh-Hant">繁中</button>
+            <button type="button" data-lang="zh-Hans">简中</button>
+            <button type="button" data-lang="ja">日本語</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
         </div>
       </header>
 
@@ -101,11 +122,11 @@
             <legend data-i18n="ink">Ink</legend>
             <div class="swatches">
               <button class="swatch" type="button" data-ink="black" data-i18n-title="inkBlack" aria-pressed="true" style="background:#1a1612"></button>
-              <button class="swatch" type="button" data-ink="blue" data-i18n-title="inkBlue" aria-pressed="false" style="background:#243f73"></button>
+              <button class="swatch" type="button" data-ink="blue" data-i18n-title="inkBlue" aria-pressed="false" style="background:#2d5a8a"></button>
               <button class="swatch" type="button" data-ink="gray" data-i18n-title="inkGray" aria-pressed="false" style="background:#5e584f"></button>
               <button class="swatch" type="button" data-ink="rust" data-i18n-title="inkRust" aria-pressed="false" style="background:#9c3b24"></button>
               <button class="swatch" type="button" data-ink="green" data-i18n-title="inkGreen" aria-pressed="false" style="background:#2c5a3c"></button>
-              <button class="swatch" type="button" data-ink="random" data-i18n-title="inkRandom" aria-pressed="false" style="background:conic-gradient(#9c3b24,#243f73,#2c5a3c,#5e584f,#1a1612)"></button>
+              <button class="swatch" type="button" data-ink="random" data-i18n-title="inkRandom" aria-pressed="false" style="background:conic-gradient(#9c3b24,#2d5a8a,#2c5a3c,#5e584f,#1a1612)"></button>
             </div>
           </fieldset>
 

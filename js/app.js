@@ -11,7 +11,7 @@
 
   const INKS = {
     black: "#1a1612",
-    blue: "#243f73",
+    blue: "#2d5a8a",
     gray: "#5e584f",
     rust: "#9c3b24",
     green: "#2c5a3c",
@@ -26,6 +26,7 @@
   };
 
   const LANG_KEY = "composition-scribble-lang";
+  const THEME_KEY = "composition-scribble-theme";
   const canvas = document.getElementById("sheet");
   const ctx = canvas.getContext("2d");
   const statusEl = document.getElementById("status");
@@ -71,7 +72,26 @@
     document.querySelectorAll(".langs button").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
+    const themeGroup = document.querySelector(".themes");
+    if (themeGroup) themeGroup.setAttribute("aria-label", t("theme"));
     renderStatus();
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  }
+
+  function applyTheme(theme) {
+    const next = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem(THEME_KEY, next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", next === "dark" ? "#504e49" : "#faf9f5");
+    document.querySelectorAll(".themes button").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.theme === next));
+    });
   }
 
   function currentSize() {
@@ -204,6 +224,12 @@
       });
     });
 
+    document.querySelectorAll(".themes button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyTheme(btn.dataset.theme);
+      });
+    });
+
     document.getElementById("sheet-preset").addEventListener("change", function () {
       customPair.classList.toggle("hidden", this.value !== "custom");
       generate();
@@ -252,8 +278,13 @@
   }
 
   lang = detectLang();
+  applyTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
   bind();
   syncOutputs();
   applyI18n();
-  generate();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(generate);
+  } else {
+    generate();
+  }
 })();
