@@ -1,5 +1,13 @@
 /* composition-scribble — layout. Independent implementation. MIT. */
 
+@font-face {
+  font-family: "jf open 粉圓 2.1";
+  src: url("../fonts/jf-openhuninn-2.1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root,
 [data-theme="light"] {
   color-scheme: light;
@@ -14,8 +22,8 @@
   --field: #ffffff;
   --swatch-ring: #1c1b19;
   --shadow: 0 18px 50px rgba(40, 28, 16, 0.14);
-  --font: "Fira Mono", ui-monospace, "PingFang TC", "Noto Sans TC",
-    "Hiragino Sans", "Noto Sans JP", monospace;
+  --font: "Fira Mono", ui-monospace, "jf open 粉圓 2.1", "PingFang TC",
+    "Hiragino Sans", "Noto Sans TC", "Noto Sans JP", monospace;
 }
 
 [data-theme="dark"] {
