@@ -72,8 +72,7 @@
     document.querySelectorAll(".langs button").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
-    const themeGroup = document.querySelector(".themes");
-    if (themeGroup) themeGroup.setAttribute("aria-label", t("theme"));
+    syncThemeButton();
     renderStatus();
   }
 
@@ -83,15 +82,23 @@
       : "light";
   }
 
+  function syncThemeButton() {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    const dark = currentTheme() === "dark";
+    const label = t(dark ? "themeDark" : "themeLight");
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  }
+
   function applyTheme(theme) {
     const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem(THEME_KEY, next);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", next === "dark" ? "#504e49" : "#faf9f5");
-    document.querySelectorAll(".themes button").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.theme === next));
-    });
+    syncThemeButton();
   }
 
   function currentSize() {
@@ -224,10 +231,8 @@
       });
     });
 
-    document.querySelectorAll(".themes button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applyTheme(btn.dataset.theme);
-      });
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark");
     });
 
     document.getElementById("sheet-preset").addEventListener("change", function () {

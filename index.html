@@ -29,32 +29,47 @@
   </head>
   <body>
     <div class="app">
-      <header class="masthead">
-        <div class="identity">
-          <h1 data-i18n="title">composition-scribble</h1>
-          <p data-i18n="subtitle">Pure algorithm, no AI</p>
-        </div>
-        <div class="chrome">
-          <div class="chip-group themes" role="group" aria-label="Theme">
-            <button type="button" data-theme="light" data-i18n="themeLight" aria-pressed="true">Light</button>
-            <button type="button" data-theme="dark" data-i18n="themeDark" aria-pressed="false">Dark</button>
-          </div>
-          <div class="chip-group langs" role="group" aria-label="Language">
-            <button type="button" data-lang="zh-Hant">繁中</button>
-            <button type="button" data-lang="zh-Hans">简中</button>
-            <button type="button" data-lang="ja">日本語</button>
-            <button type="button" data-lang="en">EN</button>
-          </div>
-        </div>
-      </header>
+      <section class="stage">
+        <canvas id="sheet" width="800" height="800" aria-label="composition-scribble"></canvas>
+        <p id="status" class="status"></p>
+      </section>
 
-      <div class="workspace">
-        <section class="stage">
-          <canvas id="sheet" width="800" height="800" aria-label="composition-scribble"></canvas>
-          <p id="status" class="status"></p>
-        </section>
-
-        <aside class="tray">
+      <aside class="tray">
+        <header class="masthead">
+          <div class="identity">
+            <h1 data-i18n="title">composition-scribble</h1>
+            <p data-i18n="subtitle">Pure algorithm, no AI</p>
+          </div>
+          <div class="chrome">
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75" />
+                <path
+                  d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M15.2 3.3A8.6 8.6 0 1 0 20.7 15 6.8 6.8 0 0 1 15.2 3.3Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="chip-group langs" role="group" aria-label="Language">
+              <button type="button" data-lang="zh-Hant">TW</button>
+              <button type="button" data-lang="zh-Hans">CN</button>
+              <button type="button" data-lang="ja">JP</button>
+              <button type="button" data-lang="en">EN</button>
+            </div>
+          </div>
+        </header>
           <fieldset>
             <legend data-i18n="size">Sheet</legend>
             <select id="sheet-preset">
@@ -143,15 +158,15 @@
           <fieldset>
             <legend data-i18n="stamp">Watermark</legend>
             <input id="stamp-text" type="text" maxlength="48" autocomplete="off" placeholder="Optional" />
-            <label class="row">
+            <label class="row split">
               <span data-i18n="stampCorner">Corner</span>
+              <select id="stamp-corner">
+                <option value="br" data-i18n-option="cornerBR" selected>Bottom right</option>
+                <option value="bl" data-i18n-option="cornerBL">Bottom left</option>
+                <option value="tr" data-i18n-option="cornerTR">Top right</option>
+                <option value="tl" data-i18n-option="cornerTL">Top left</option>
+              </select>
             </label>
-            <select id="stamp-corner">
-              <option value="br" data-i18n-option="cornerBR" selected>Bottom right</option>
-              <option value="bl" data-i18n-option="cornerBL">Bottom left</option>
-              <option value="tr" data-i18n-option="cornerTR">Top right</option>
-              <option value="tl" data-i18n-option="cornerTL">Top left</option>
-            </select>
             <label class="row">
               <span data-i18n="stampAlpha">Watermark opacity</span>
               <span id="stamp-alpha-out">30 %</span>
@@ -167,7 +182,6 @@
 
           <p id="credit" class="credit"></p>
         </aside>
-      </div>
     </div>
 
     <script src="js/i18n.js"></script>

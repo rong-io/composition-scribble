@@ -51,7 +51,7 @@ window.CS_I18N = {
     themeDark: "深色",
     generate: "產生",
     save: "存成 PNG",
-    spaceHint: "空白鍵也可產生",
+    spaceHint: "按空白鍵快速產生",
     credit:
       '靈感來自 <a href="https://x.com/oooooo0________" rel="noopener noreferrer" target="_blank">@oooooo0________</a>。獨立重寫，與原作者無關。',
     status: "{w} × {h} px · {kind} · {count} 條",
@@ -106,7 +106,7 @@ window.CS_I18N = {
     themeDark: "深色",
     generate: "生成",
     save: "保存为 PNG",
-    spaceHint: "空格键也可生成",
+    spaceHint: "按空格键快速生成",
     credit:
       '灵感来自 <a href="https://x.com/oooooo0________" rel="noopener noreferrer" target="_blank">@oooooo0________</a>。独立重写，与原作者无关。',
     status: "{w} × {h} px · {kind} · {count} 条",
