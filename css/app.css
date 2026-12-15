@@ -1,0 +1,272 @@
+/* composition-scribble — layout. Independent implementation. MIT. */
+
+:root {
+  --ink: #1a1612;
+  --muted: #6d6558;
+  --paper: #efe7d8;
+  --panel: #fbf6ec;
+  --rule: #d8cbb6;
+  --stamp: #9c3b24;
+  --stamp-hover: #7e2c1b;
+  --swatch-ring: #1a1612;
+  --shadow: 0 18px 50px rgba(40, 28, 16, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #f7f1e4 0%, transparent 50%),
+    var(--paper);
+  font-family: "Segoe UI", "PingFang TC", "Noto Sans TC", "Hiragino Sans",
+    "Noto Sans JP", sans-serif;
+  line-height: 1.4;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100%;
+}
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.identity h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.identity p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.langs button {
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.langs button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--panel);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  min-height: 0;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  min-height: 0;
+}
+
+#sheet {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 9.5rem);
+  width: auto;
+  height: auto;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.tray {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1.1rem 1.25rem;
+  background: var(--panel);
+  border-left: 1px solid var(--rule);
+  overflow: auto;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+label.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+}
+
+label.row input[type="range"] {
+  grid-column: 1 / -1;
+}
+
+select,
+input[type="number"],
+input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.pair.hidden {
+  display: none;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.swatch {
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.swatch[aria-pressed="true"] {
+  border-color: var(--swatch-ring);
+  box-shadow: 0 0 0 2px #fff inset;
+}
+
+.actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.actions button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--stamp);
+  color: #fff7ef;
+}
+
+.primary:hover {
+  background: var(--stamp-hover);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule) !important;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.credit {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.credit a {
+  color: var(--stamp);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--stamp);
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .tray {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  #sheet {
+    max-height: 55vh;
+  }
+
+  .masthead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Randomly generate composition lines for sketch drafts. Pure algorithm, no AI."
+    />
+    <meta name="theme-color" content="#efe7d8" />
+    <title>composition-scribble</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23efe7d8' width='64' height='64'/%3E%3Cpath fill='none' stroke='%239c3b24' stroke-width='3' stroke-linecap='round' d='M10 42 C18 12 30 52 40 22 S56 18 54 40'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="masthead">
+        <div class="identity">
+          <h1 data-i18n="title">composition-scribble</h1>
+          <p data-i18n="subtitle">Pure algorithm, no AI</p>
+        </div>
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" data-lang="zh-Hant">繁中</button>
+          <button type="button" data-lang="zh-Hans">简中</button>
+          <button type="button" data-lang="ja">日本語</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="stage">
+          <canvas id="sheet" width="800" height="800" aria-label="composition-scribble"></canvas>
+          <p id="status" class="status"></p>
+        </section>
+
+        <aside class="tray">
+          <fieldset>
+            <legend data-i18n="size">Sheet</legend>
+            <select id="sheet-preset">
+              <option value="square" data-i18n-option="optSquare" selected>Square — 800 × 800</option>
+              <option value="a4p" data-i18n-option="optA4p">A4 portrait — 794 × 1123</option>
+              <option value="a4l" data-i18n-option="optA4l">A4 landscape — 1123 × 794</option>
+              <option value="wide" data-i18n-option="optWide">16:9 — 1280 × 720</option>
+              <option value="classic" data-i18n-option="optClassic">4:3 — 1024 × 768</option>
+              <option value="custom" data-i18n-option="optCustom">Custom</option>
+            </select>
+            <div id="custom-pair" class="pair hidden">
+              <label>
+                <span data-i18n="width">Width</span>
+                <input id="sheet-w" type="number" min="200" max="4096" value="1080" />
+              </label>
+              <label>
+                <span data-i18n="height">Height</span>
+                <input id="sheet-h" type="number" min="200" max="4096" value="1080" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="kind">Kind</legend>
+            <select id="mark-kind">
+              <option value="mix" data-i18n-option="optMix" selected>Mix</option>
+              <option value="doodle" data-i18n-option="optDoodle">Scribble</option>
+              <option value="spline" data-i18n-option="optSpline">Cubic Bézier</option>
+              <option value="bow" data-i18n-option="optBow">Arc</option>
+              <option value="stroke" data-i18n-option="optStroke">Straight</option>
+              <option value="form" data-i18n-option="optForm">Closed shape</option>
+            </select>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="marks">Marks</legend>
+            <label class="row">
+              <span data-i18n="count">Count</span>
+              <span id="mark-count-out">6</span>
+              <input id="mark-count" type="range" min="1" max="20" value="6" />
+            </label>
+            <label class="row">
+              <span data-i18n="weightLo">Min weight</span>
+              <span id="weight-lo-out">1 px</span>
+              <input id="weight-lo" type="range" min="1" max="12" value="1" />
+            </label>
+            <label class="row">
+              <span data-i18n="weightHi">Max weight</span>
+              <span id="weight-hi-out">5 px</span>
+              <input id="weight-hi" type="range" min="1" max="16" value="5" />
+            </label>
+            <label class="row">
+              <span data-i18n="inkAlpha">Opacity</span>
+              <span id="ink-alpha-out">80 %</span>
+              <input id="ink-alpha" type="range" min="15" max="100" value="80" />
+            </label>
+            <label class="row">
+              <span data-i18n="tangle">Complexity</span>
+              <span id="tangle-out">2</span>
+              <input id="tangle" type="range" min="1" max="5" value="2" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="ink">Ink</legend>
+            <div class="swatches">
+              <button class="swatch" type="button" data-ink="black" data-i18n-title="inkBlack" aria-pressed="true" style="background:#1a1612"></button>
+              <button class="swatch" type="button" data-ink="blue" data-i18n-title="inkBlue" aria-pressed="false" style="background:#243f73"></button>
+              <button class="swatch" type="button" data-ink="gray" data-i18n-title="inkGray" aria-pressed="false" style="background:#5e584f"></button>
+              <button class="swatch" type="button" data-ink="rust" data-i18n-title="inkRust" aria-pressed="false" style="background:#9c3b24"></button>
+              <button class="swatch" type="button" data-ink="green" data-i18n-title="inkGreen" aria-pressed="false" style="background:#2c5a3c"></button>
+              <button class="swatch" type="button" data-ink="random" data-i18n-title="inkRandom" aria-pressed="false" style="background:conic-gradient(#9c3b24,#243f73,#2c5a3c,#5e584f,#1a1612)"></button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="paper">Paper</legend>
+            <div class="swatches">
+              <button class="swatch" type="button" data-paper="white" data-i18n-title="paperWhite" aria-pressed="true" style="background:#ffffff"></button>
+              <button class="swatch" type="button" data-paper="cream" data-i18n-title="paperCream" aria-pressed="false" style="background:#f4ecd8"></button>
+              <button class="swatch" type="button" data-paper="charcoal" data-i18n-title="paperCharcoal" aria-pressed="false" style="background:#2c2824"></button>
+              <button class="swatch" type="button" data-paper="ink" data-i18n-title="paperInk" aria-pressed="false" style="background:#11100e"></button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="stamp">Watermark</legend>
+            <input id="stamp-text" type="text" maxlength="48" autocomplete="off" placeholder="Optional" />
+            <label class="row">
+              <span data-i18n="stampCorner">Corner</span>
+            </label>
+            <select id="stamp-corner">
+              <option value="br" data-i18n-option="cornerBR" selected>Bottom right</option>
+              <option value="bl" data-i18n-option="cornerBL">Bottom left</option>
+              <option value="tr" data-i18n-option="cornerTR">Top right</option>
+              <option value="tl" data-i18n-option="cornerTL">Top left</option>
+            </select>
+            <label class="row">
+              <span data-i18n="stampAlpha">Watermark opacity</span>
+              <span id="stamp-alpha-out">30 %</span>
+              <input id="stamp-alpha" type="range" min="5" max="80" value="30" />
+            </label>
+          </fieldset>
+
+          <div class="actions">
+            <button id="generate" class="primary" type="button" data-i18n="generate">Generate</button>
+            <button id="save" class="ghost" type="button" data-i18n="save">Save PNG</button>
+            <p class="hint" data-i18n="spaceHint">Press Space to generate</p>
+          </div>
+
+          <p id="credit" class="credit"></p>
+        </aside>
+      </div>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/draw.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
