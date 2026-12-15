@@ -238,7 +238,9 @@
     ctx.globalAlpha = settings.stampAlpha;
     ctx.fillStyle = paperIsDark(settings.paper) ? "#f3efe6" : "#1a1612";
     const size = Math.max(13, Math.min(w, h) * 0.026);
-    ctx.font = size + "px 'Fira Mono', ui-monospace, monospace";
+    ctx.font =
+      size +
+      "px 'Fira Mono', 'jf open 粉圓 2.1', ui-monospace, monospace";
     ctx.textBaseline = "alphabetic";
     const pad = Math.min(w, h) * 0.035;
     const width = ctx.measureText(text).width;

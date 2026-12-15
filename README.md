@@ -20,6 +20,7 @@ This is an independent rewrite. The idea comes from [@oooooo0________](https://x
 - Generate, save PNG, Space to generate
 - Languages: TW, CN, JP, EN
 - Light / dark theme
+- Latin UI stays Fira Mono. TW / CN / JP use [jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font) (SIL OFL)
 
 ### Run locally
 
@@ -54,6 +55,8 @@ A second Workers or Pages project on the same account does not replace this one.
 
 MIT. See [LICENSE](LICENSE).
 
+The bundled CJK font is [jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font) by justfont, SIL Open Font License 1.1. See [fonts/OFL.txt](fonts/OFL.txt).
+
 ---
 
 ## 繁體中文
@@ -74,6 +77,7 @@ MIT. See [LICENSE](LICENSE).
 - 產生、存成 PNG、空白鍵產生
 - 語言：TW、CN、JP、EN
 - 淺色／深色主題
+- 拉丁字用 Fira Mono。繁中、簡中、日文用 [jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font)（SIL OFL）
 
 ### 本機執行
 
@@ -107,3 +111,5 @@ npx wrangler deploy --assets=./ --name composition-scribble
 ### 授權
 
 MIT。見 [LICENSE](LICENSE)。
+
+內建中日文字型是 justfont 的 [jf open 粉圓 2.1](https://github.com/justfont/open-huninn-font)，SIL Open Font License 1.1。見 [fonts/OFL.txt](fonts/OFL.txt)。
